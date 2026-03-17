@@ -1,0 +1,36 @@
+<h1>{{heading}}</h1>
+<h2>Login</h2>
+
+<form method="POST" action="/login" class="choices" style="max-width: 420px;">
+  <div class="choice">
+    <input
+      type="text"
+      name="username"
+      placeholder="Username"
+      value="{{username}}"
+      style="width: 100%; padding: 10px;"
+      required
+    />
+  </div>
+
+  <div class="choice">
+    <input
+      type="password"
+      name="password"
+      placeholder="Password"
+      style="width: 100%; padding: 10px;"
+      required
+    />
+  </div>
+
+  <div style="margin-top: 12px; display:flex; gap:10px;">
+    <button type="submit">Login</button>
+    <button type="button" onclick="window.location.href='/register'">Register</button>
+  </div>
+
+  {{#if error}}
+    <p style="margin-top: 12px; color: #b00020; font-weight: bold;">
+      {{error}}
+    </p>
+  {{/if}}
+</form>

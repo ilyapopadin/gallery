@@ -1,0 +1,33 @@
+<h1>{{heading}}</h1>
+
+<div class="choices" style="max-width: 740px;">
+  <p><strong>User:</strong> {{username}}</p>
+
+  <div style="display:grid; grid-template-columns: 280px 1fr; gap: 18px; align-items:start;">
+    <div class="box" style="min-height: 240px;">
+      <img src="/images/{{item.filename}}" alt="Order item" style="max-height:240px;" />
+    </div>
+
+    <div>
+      <p><strong>Filename:</strong> {{item.filename}}</p>
+      <p><strong>Description:</strong> {{item.description}}</p>
+      <p><strong>Price:</strong> ${{item.price}}</p>
+
+      <div style="margin-top: 16px; display:flex; gap:10px;">
+        <form method="POST" action="/order/buy" style="margin:0;">
+          <input type="hidden" name="filename" value="{{item.filename}}" />
+          <button type="submit">BUY</button>
+        </form>
+
+        <form method="POST" action="/order/cancel" style="margin:0;">
+          <input type="hidden" name="filename" value="{{item.filename}}" />
+          <button type="submit">CANCEL</button>
+        </form>
+      </div>
+
+      <p style="margin-top: 10px; font-size: 0.9em; color: #444;">
+        Click BUY to purchase (status becomes Sold). Click CANCEL to return to gallery.
+      </p>
+    </div>
+  </div>
+</div>

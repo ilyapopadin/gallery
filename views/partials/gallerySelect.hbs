@@ -1,0 +1,8 @@
+<label for="imageSelect"><strong>Select an image:</strong></label>
+<select id="imageSelect" name="image" style="width:100%; padding:10px;">
+  {{#each items}}
+    <option value="{{this.filename}}" {{#if this.selected}}selected{{/if}}>
+      {{this.filename}} - ${{this.price}}
+    </option>
+  {{/each}}
+</select>
