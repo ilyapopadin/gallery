@@ -1,16 +1,19 @@
+require("dotenv").config();
+
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
 const { engine } = require("express-handlebars");
 const clientSessions = require("client-sessions");
-const randomstring = require("randomstring");
 const mongoose = require("mongoose");
 
 const GalleryItem = require("./models/GalleryItem");
 const orderRouter = require("./routes/orderRouter");
 
 const app = express();
-const PORT = 3000;
+
+// IMPORTANT for Vercel: must use process.env.PORT
+const PORT = process.env.PORT || 3000;
 
 const USER_JSON_PATH = path.join(__dirname, "user.json");
 
@@ -241,9 +244,8 @@ app.post("/show", ensureLogin, async (req, res) => {
 
   const defaultImage = available.length > 0 ? available[0].filename : null;
 
-  let selectedImage = requested && available.some((x) => x.filename === requested)
-    ? requested
-    : defaultImage;
+  const selectedImage =
+    requested && available.some((x) => x.filename === requested) ? requested : defaultImage;
 
   const items = available.map((x) => ({
     ...x,
@@ -264,3 +266,6 @@ app.post("/show", ensureLogin, async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Gallery server running at http://localhost:${PORT}`);
 });
+
+// Export for Vercel serverless (harmless locally)
+module.exports = app;
